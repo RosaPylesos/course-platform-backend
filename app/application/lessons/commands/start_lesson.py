@@ -45,7 +45,10 @@ class StartLessonCommand:
 
         if (
             enrollment is None
-            or enrollment.status != EnrollmentStatus.ACTIVE
+            or enrollment.status not in (
+                EnrollmentStatus.ACTIVE,
+                EnrollmentStatus.COMPLETED,
+            )
         ):
             raise AccessDeniedError(
                 "You must be actively enrolled in this course"
